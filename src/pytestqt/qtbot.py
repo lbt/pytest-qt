@@ -526,6 +526,30 @@ class QtBot:
             yield
         spy.assert_not_emitted()
 
+    @contextlib.asynccontextmanager
+    async def a_assertNotEmitted(
+            self, signal: SignalInstance, *, wait: int = 0
+    ) -> Generator[None, None, None]:
+        """
+        .. versionadded:: 1.11
+
+        Make sure the given ``signal`` doesn't get emitted.
+
+        :param int wait:
+            How many milliseconds to wait to make sure the signal isn't emitted
+            asynchronously. By default, this method returns immediately and only
+            catches signals emitted inside the ``with``-block.
+
+        This is intended to be used as a context manager.
+
+        .. note:: This method is also available as ``assert_not_emitted``
+                  (pep-8 alias)
+        """
+        spy = SignalEmittedSpy(signal)
+        async with spy, self.waitSignal(signal, timeout=wait, raising=False):
+            yield
+        spy.assert_not_emitted()
+
     def waitUntil(
         self, callback: Callable[[], Optional[bool]], *, timeout: int = 5000
     ) -> None:
