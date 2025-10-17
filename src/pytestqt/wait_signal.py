@@ -342,6 +342,17 @@ class SignalAndArgs:
 
         return signal_name + args
 
+    def __repr__(self):
+        return f"{self.__class__}: {self}"
+
+    def __eq__(self, other):
+        if isinstance(other, self.__class__):
+            return self.__dict__ == other.__dict__
+        elif isinstance(other, str):
+            return self.__str__() == other
+        else:
+            return False
+
 
 def get_ordinal_str(n: int) -> str:
     """Return e.g. "3rd" for 3, or "21st" for 21."""
